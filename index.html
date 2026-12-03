@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12월 6일 데이트 초대장</title>
+  <style>
+    :root {
+      --ink: #242039;
+      --night: #111020;
+      --panel: #211e39;
+      --pink: #ef7090;
+      --pink-light: #ffb1c3;
+      --gold: #f5d36c;
+      --muted: #aaa5c2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      background:
+        radial-gradient(circle at 78% 15%, rgba(107, 70, 142, .25), transparent 32%),
+        linear-gradient(135deg, #0e0d1a 0%, #18152d 52%, #27213f 100%);
+      font-family: "Courier New", monospace;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+    }
+
+    .pixel { image-rendering: pixelated; }
+    .screen {
+      width: min(100%, 960px);
+      min-height: 100vh;
+      padding: 28px 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .invite {
+      position: relative;
+      width: min(100%, 560px);
+      min-height: 560px;
+      padding: 48px 28px 36px;
+      background: rgba(33, 30, 57, .94);
+      border: 4px solid var(--gold);
+      box-shadow: 12px 12px 0 rgba(0, 0, 0, .28), inset 0 0 0 2px #6e5577;
+      text-align: center;
+    }
+
+    .invite::before, .invite::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--pink);
+      box-shadow: 8px 0 var(--pink), 0 8px var(--pink), 8px 8px var(--pink);
+    }
+    .invite::before { top: 26px; left: 30px; }
+    .invite::after { right: 30px; bottom: 26px; }
+
+    .date {
+      display: inline-block;
+      padding: 9px 14px;
+      border: 2px solid var(--pink-light);
+      color: #fff1f5;
+      font-size: clamp(12px, 2.5vw, 16px);
+      letter-spacing: .03em;
+      background: rgba(239, 112, 144, .09);
+    }
+
+    .heart {
+      margin: 34px auto 24px;
+      width: 38px;
+      height: 38px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      position: relative;
+      box-shadow: 5px 5px 0 #b95178;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+    .heart::before { left: -19px; }
+    .heart::after { top: -19px; }
+
+    h1 { margin: 0; font-size: clamp(22px, 5vw, 34px); line-height: 1.45; }
+    .sub { margin: 16px 0 36px; color: var(--muted); font-size: 14px; }
+    .buttons { display: flex; justify-content: center; gap: 18px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: #fff;
+      border: 2px solid #8c82a8;
+      background: #2b2748;
+      padding: 13px 24px;
+      box-shadow: 4px 4px 0 #0d0b18;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:hover { filter: brightness(1.15); transform: translate(-1px, -1px); }
+    .yes { background: var(--pink); border-color: #ffe0e8; box-shadow: 4px 4px 0 var(--gold); }
+
+    .scene { display: none; width: 100%; }
+    .scene.active { display: block; animation: appear .45s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .scene h2 { font-size: clamp(20px, 4vw, 28px); line-height: 1.45; margin: 0 0 8px; }
+    .scene p { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+    .sky { height: 180px; margin: 20px 0 26px; border: 2px solid #756a9f; background: linear-gradient(#302959 0 60%, #58456b 60%); position: relative; overflow: hidden; }
+    .moon { position: absolute; right: 34px; top: 26px; width: 28px; height: 28px; background: #fff2b3; box-shadow: 5px 5px 0 #d9a8a1; }
+    .city { position: absolute; bottom: 0; left: 0; right: 0; height: 76px; background: repeating-linear-gradient(90deg, #2a2446 0 42px, #1d1a34 42px 74px); }
+    .city::before { content: "✦  ✧   ✦     ✧  ✦"; position: absolute; top: -28px; left: 20px; color: var(--gold); letter-spacing: 15px; }
+    .message { color: var(--pink-light); font-size: 14px; margin: 18px 0 22px; }
+    .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .place { padding: 13px 7px; font-size: 12px; min-height: 74px; }
+    .place strong { display: block; color: #fff; margin-bottom: 7px; font-size: 18px; }
+    .again { margin-top: 26px; font-size: 12px; padding: 9px 14px; }
+    @media (max-width: 460px) { .invite { min-height: 520px; padding-inline: 18px; } .places { grid-template-columns: 1fr; } .place { min-height: auto; } }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <section class="invite" aria-live="polite">
+      <div class="intro" id="intro">
+        <div class="date">💌 2026. 12. 06 (일)</div>
+        <div class="heart pixel" aria-hidden="true"></div>
+        <h1>소영이와 데이트<br />하시겠습니까?</h1>
+        <p class="sub">따뜻하게 입고 기분 좋게 만나요</p>
+        <div class="buttons">
+          <button class="yes" id="yes">Yes! 💛</button>
+          <button id="no">No</button>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="date">💌 2026. 12. 06 (일)</div>
+        <div class="sky" aria-hidden="true"><span class="moon"></span><span class="city"></span></div>
+        <h2>소영 ♥ 용찬</h2>
+        <p>우리의 데이트 코스가 준비됐어요</p>
+        <div class="message">사랑해❤️</div>
+        <div class="places">
+          <button class="place"><strong>🎲</strong>보드게임카페</button>
+          <button class="place"><strong>📸</strong>인생네컷</button>
+          <button class="place"><strong>🎧</strong>스튜디오 녹턴</button>
+        </div>
+        <button class="again" id="again">다시 보기</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const intro = document.querySelector('#intro');
+    const scene = document.querySelector('#scene');
+    const yes = document.querySelector('#yes');
+    const no = document.querySelector('#no');
+    const again = document.querySelector('#again');
+    yes.addEventListener('click', () => { intro.style.display = 'none'; scene.classList.add('active'); });
+    no.addEventListener('click', () => { no.textContent = '정말?'; no.style.transform = 'translateX(6px)'; });
+    again.addEventListener('click', () => { scene.classList.remove('active'); intro.style.display = ''; });
+  </script>
+</body>
+</html>
